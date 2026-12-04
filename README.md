@@ -28,6 +28,8 @@ Qwen4 was evaluated using its supported **High** reasoning tier. The other confi
 
 Generation speed and wall time were measured on different hardware and are excluded from the rating. Qwen4 ran on an Apple M5 MacBook Pro with 32GB unified memory; most GPU comparison rows ran on an RTX 3090 with 24GB VRAM, while Bonsai 2.5 ran on an M4 Mac mini with 16GB unified memory.
 
+This separation is intentional: equivalent model outputs and token counts retain the same rating across different hardware. Faster hardware does not raise the capability rating by itself; it delivers the same measured level of coding intelligence in less time. Hardware can still affect the result indirectly if it requires a different quantization, KV-cache format, offload strategy, runtime, or sampling path.
+
 ![PCA³-CPB100 selected results](assets/pca3-100-partial.png)
 
 ## What the benchmark measures

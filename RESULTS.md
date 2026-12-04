@@ -20,7 +20,7 @@ Status: partial results preview, 2026-12-04.
 - **Strict Pass@1** evaluates the model response exactly as emitted.
 - An asterisk marks a format-corrected result. The deterministic adapter changes diff syntax only; it does not change the proposed program edits.
 - Python and C columns follow the reported score.
-- Speed and wall time are operational measurements from different hardware and runtimes. They are reported, but do not enter the rating. Hardware can still affect outputs indirectly through quantization, KV precision, kernels, sampling, offload, and speculative decoding.
+- Speed and wall time are operational measurements from different hardware and runtimes. They are reported, but do not enter the rating. Equivalent outputs and token counts therefore retain the same rating across hardware; faster hardware delivers the same measured capability in less time. Hardware can still affect outputs indirectly through quantization, KV precision, kernels, sampling, offload, and speculative decoding.
 - Qwen4 uses High reasoning because the current GGUF chat template used through llama.cpp did not accept Medium. llama.cpp supports Medium generally, and Qwen4 will be retested at that tier when its template supports it.
 
 ## Principal conclusions

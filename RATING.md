@@ -44,5 +44,5 @@ The transformation is monotonic and does not change the efficiency ordering. It 
 
 ## Interpretation
 
-Compare ratings only when the task set, attempt count, completion budget, prompt, correction policy, and reasoning track are disclosed. Speed does not enter the rating because hardware and inference software can change it dramatically without changing the generated solution.
+Compare ratings only when the task set, attempt count, completion budget, prompt, correction policy, and reasoning track are disclosed. Speed does not enter the rating because hardware and inference software can change it dramatically without changing the generated solution. Equivalent outputs and token counts retain the same rating across different hardware. Faster hardware does not increase the capability rating by itself; it provides the same measured level of coding intelligence with lower latency. If hardware constraints require a different quantization, KV-cache format, offload strategy, runtime, or sampling path, the generated outputs may change and the resulting configuration must be measured separately.
 

@@ -31,6 +31,8 @@ Gemma 4 31B reaches nearly the same raw accuracy but consumes more tokens. Bonsa
 
 Qwen4 also represents a large generational gain over the similarly structured Qwen3.6-35B-A3B: 59/100 strict or 63/100 corrected versus 40/100. See [`QWEN4_35B_A3B.md`](QWEN4_35B_A3B.md) for the task-level and efficiency analysis.
 
+Qwen3.8-27B Q3KXL is the observed efficiency leader despite being a lower-bit quantization than the Q4 variants. This result, the complete quantization sweep, and the substantial seed variance are analyzed in [`QWEN38_27B_QUANTIZATIONS.md`](QWEN38_27B_QUANTIZATIONS.md).
+
 ## Format-correction policy
 
 The adapter may remove recognized non-diff wrappers and reconstruct a bare hunk header only when the supplied old-side text has exactly one location in the buggy source. Ambiguous, context-free, incomplete, or semantically modified repairs remain failures. Corrected results retain the original response, proposed code, token usage, and timing.

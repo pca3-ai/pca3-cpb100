@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "benchmark": "PCA3-CPB100",
+  "model_family": "Qwen3.8-27B",
+  "attempts_per_run": 1,
+  "reasoning_track": "medium",
+  "max_completion_tokens": 12288,
+  "mtp_sha256": "50d9ce5a6da381bbcfb31061cf73df94a90e6faf8efeddee379a9cb8f1501c6e",
+  "primary_results": [
+    {"quantization":"UD-Q3_K_XL","hardware":"RTX 3090 24GB","pass":62,"python":25,"c":37,"speed":86.4,"wall_per_success":75,"tasks_per_million":55.1,"rating":2100,"sha256":"8c2a45ff85e7674ca185ec8eb6cdeab0e617ed9d8018caed0b64380eb2a67a5e"},
+    {"quantization":"Q4_K_M","hardware":"RTX 3090 24GB","pass":62,"python":23,"c":39,"speed":72.5,"wall_per_success":92,"tasks_per_million":55.1,"rating":2100,"sha256":"31629f53165ab6a7dad8c9847dcfd1fdf55829dac1e6e748f4a68581b0033d34"},
+    {"quantization":"UD-IQ3_XXS","hardware":"RTX 3090 24GB","pass":55,"python":22,"c":33,"speed":86.2,"wall_per_success":91,"tasks_per_million":41.9,"rating":1798,"sha256":"c0b7c3038681ed2e3040456c1dd45f9858b6c2290bed172c70388a94874f3eee"},
+    {"quantization":"UD-IQ3_S","hardware":"RTX 3090 24GB","pass":53,"python":23,"c":30,"speed":83.8,"wall_per_success":96,"tasks_per_million":40.1,"rating":1757,"sha256":"d847e2c1e4aa276e4b7b8e9ad7628050e61e165d49ab995407bc36677a6f3864"},
+    {"quantization":"UD-Q4_K_XL","hardware":"RTX 3090 24GB","pass":52,"python":22,"c":30,"speed":75.0,"wall_per_success":87,"tasks_per_million":39.8,"rating":1751,"sha256":"3f227079003add2511437e5b1e94812e363385225bf6a9b47b0054a72bc8b01e"},
+    {"quantization":"UD-Q2_K_XL","hardware":"RTX 4080 16GB","pass":51,"python":20,"c":31,"speed":92.5,"wall_per_success":101,"tasks_per_million":36.8,"rating":1682,"sha256":"fd4730dd8aad070517978752b63d530aeb1740d2283cab9fa24f1e404032ddb0"},
+    {"quantization":"UD-IQ2_S","hardware":"RTX 4080 16GB","pass":43,"python":15,"c":28,"speed":96.4,"wall_per_success":133,"tasks_per_million":27.1,"rating":1460,"sha256":"7897d2c5a5cee46aef50895141b2c8a0803c1185f3d03c4fda4cd137a7ad77fe"},
+    {"quantization":"UD-IQ2_XXS","hardware":"RTX 4080 16GB","pass":16,"python":9,"c":7,"speed":98.6,"wall_per_success":395,"tasks_per_million":7.5,"rating":1014,"sha256":"e792d8fb3142fe6d9171876d6da0f71f05a71028718debc72dbec93ff645e67d"},
+    {"quantization":"UD-IQ1_M","hardware":"RTX 4080 16GB","pass":2,"python":1,"c":1,"speed":106.8,"wall_per_success":3693,"tasks_per_million":0.8,"rating":861,"sha256":"1b5165a7149ea51e683c8eaf23372188ad9fc9d1a795386f7a1b558acf847dc6"}
+  ],
+  "repeatability": {
+    "Q4_K_M": {"seeds":{"1000":62,"2000":58,"3000":55}},
+    "UD-Q4_K_XL": {"seeds":{"1000":52,"2000":60,"3000":57}},
+    "UD-Q2_K_XL": {"same_seed_reruns":[51,51,51]},
+    "UD-IQ2_S": {"same_seed_runs":[43,49]}
+  }
+}

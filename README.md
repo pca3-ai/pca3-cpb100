@@ -46,6 +46,7 @@ This separation is intentional: equivalent model outputs and token counts retain
 
 - [`RESULTS.md`](RESULTS.md): selected leaderboard with operational metrics and disclosure notes.
 - [`QWEN4_35B_A3B.md`](QWEN4_35B_A3B.md): focused analysis of Qwen4, its A3B predecessors, and the Qwen3.8 efficiency frontier.
+- [`QWEN38_27B_QUANTIZATIONS.md`](QWEN38_27B_QUANTIZATIONS.md): all completed Qwen3.8-27B quantizations, repeat runs, checksums, and interpretation.
 - [`METHODOLOGY.md`](METHODOLOGY.md): benchmark design, protocol, evaluation, and limitations.
 - [`RATING.md`](RATING.md): Tasks Solved per 1M Tokens and rating calculation.
 - [`results/pca3-100-partial.json`](results/pca3-100-partial.json): machine-readable preview results.

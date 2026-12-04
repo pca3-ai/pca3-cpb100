@@ -138,6 +138,19 @@
       "wall_seconds_per_success": 159,
       "tasks_per_million": 23.9,
       "rating": 1388
+    },
+    {
+      "configuration": "Qwen3.6-35B-A3B Q4KM",
+      "reasoning_track": "medium",
+      "reported_pass": 40,
+      "strict_pass": 40,
+      "python_pass": 17,
+      "c_pass": 23,
+      "format_corrected": false,
+      "generation_tokens_per_second": 137.9,
+      "wall_seconds_per_success": 138,
+      "tasks_per_million": 23.2,
+      "rating": 1372
     }
   ],
   "reproducibility_status": "Model-source revisions, file checksums, corpus, runner, and raw artifacts are pending the full release."

@@ -12,6 +12,7 @@ Status: partial results preview, 2026-12-04.
 | GPT-OSS-120B UD-Q4KXL* | 46/100 | 0/100 | **26/29** | 20/71 | 10.1 tok/s | 298 s | 33.4 | 1604 | Medium |
 | GPT-OSS-20B UD-Q4KXL* | 43/100 | 0/100 | 23/29 | 20/71 | **183.2 tok/s** | **35 s** | 28.8 | **1500** | Medium |
 | Gemma 4 12B Q4KM + MTP2 | 42/100 | 42/100 | 21/29 | 21/71 | 132.3 tok/s | 159 s | 23.9 | 1388 | Medium |
+| Qwen3.6-35B-A3B Q4KM | 40/100 | 40/100 | 17/29 | 23/71 | 137.9 tok/s | 138 s | 23.2 | 1372 | Medium |
 
 ## Reading the table
 
@@ -27,6 +28,8 @@ Status: partial results preview, 2026-12-04.
 Qwen4 has the highest reported solve count at 63/100 after four deterministic format corrections. Its strict score is 59/100. Qwen3.8 remains the token-efficiency leader: it solves 62 tasks while using substantially fewer completion tokens on successful attempts, producing 55.1 Tasks Solved per 1M Tokens and the 2100 reference rating.
 
 Gemma 4 31B reaches nearly the same raw accuracy but consumes more tokens. Bonsai 2.5 demonstrates that a 27B-class model can reach 58/100 on a 16GB M4 Mac mini, although the measured runtime is much longer. GPT-OSS results depend on the disclosed format adapter: their unassisted responses consistently used malformed patch syntax, while the proposed old/new code was mechanically recoverable in the reported subset.
+
+Qwen4 also represents a large generational gain over the similarly structured Qwen3.6-35B-A3B: 59/100 strict or 63/100 corrected versus 40/100. See [`QWEN4_35B_A3B.md`](QWEN4_35B_A3B.md) for the task-level and efficiency analysis.
 
 ## Format-correction policy
 

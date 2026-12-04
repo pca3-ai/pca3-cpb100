@@ -8,7 +8,7 @@ Correctness in CPB100 includes more than matching ordinary examples. A successfu
 
 ## Results preview
 
-This repository currently publishes a selected eight-model results preview. The task corpus, hidden evaluation cases, runner, and raw response artifacts are not part of this preview while their release packaging and licensing are being audited.
+This repository currently publishes a selected nine-model results preview. The task corpus, hidden evaluation cases, runner, and raw response artifacts are not part of this preview while their release packaging and licensing are being audited.
 
 | Configuration | Reported Pass@1 | Strict Pass@1 | Tasks/1M | Rating |
 |---|---:|---:|---:|---:|
@@ -20,6 +20,7 @@ This repository currently publishes a selected eight-model results preview. The 
 | GPT-OSS-120B UD-Q4KXL* | 46/100 | 0/100 | 33.4 | 1604 |
 | GPT-OSS-20B UD-Q4KXL* | 43/100 | 0/100 | 28.8 | **1500** |
 | Gemma 4 12B Q4KM + MTP2 | 42/100 | 42/100 | 23.9 | 1388 |
+| Qwen3.6-35B-A3B Q4KM | 40/100 | 40/100 | 23.2 | 1372 |
 
 \* The reported score is **format-corrected**. A deterministic adapter repairs only mechanically malformed unified-diff syntax when the model supplied explicit old/new lines and the source location is unique. It does not invent code, expose test feedback, or grant another attempt. Strict scores remain visible above.
 
@@ -40,6 +41,7 @@ Qwen4 was evaluated using its supported **High** reasoning tier. The other confi
 ## Published files
 
 - [`RESULTS.md`](RESULTS.md): selected leaderboard with operational metrics and disclosure notes.
+- [`QWEN4_35B_A3B.md`](QWEN4_35B_A3B.md): focused analysis of Qwen4, its A3B predecessors, and the Qwen3.8 efficiency frontier.
 - [`METHODOLOGY.md`](METHODOLOGY.md): benchmark design, protocol, evaluation, and limitations.
 - [`RATING.md`](RATING.md): Tasks Solved per 1M Tokens and rating calculation.
 - [`results/pca3-100-partial.json`](results/pca3-100-partial.json): machine-readable preview results.

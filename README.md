@@ -2,6 +2,8 @@
 
 PCA³-CPB100 is an independent coding benchmark for locally runnable models. It evaluates practical coding intelligence through the PCA³ lens: **Performance-Conscious, Architecture-Aware, AI-Aligned**.
 
+The suite grew out of benchmark and evaluation work undertaken while writing *The AI Forge*, available from [PCA³ Press](https://pca3press.com/) and [Amazon](https://www.amazon.com/dp/B0FBRV74G8).
+
 Correctness in CPB100 includes more than matching ordinary examples. A successful solution must preserve interfaces and state invariants, respect explicit resource and representation constraints, and make the requested change without damaging behavior that is already correct. Every reported success is verified by executable tests.
 
 ## Results preview

@@ -35,6 +35,7 @@
   "results": [
     {
       "configuration": "Qwen3.8-27B Q3KXL + MTP",
+      "hardware": "NVIDIA RTX 3090 24GB",
       "reasoning_track": "medium",
       "reported_pass": 62,
       "strict_pass": 62,
@@ -48,7 +49,9 @@
     },
     {
       "configuration": "Qwen4-35B-A3B IQ4_XS + MTP2",
+      "hardware": "Apple M5 MacBook Pro 32GB unified memory",
       "reasoning_track": "high",
+      "medium_retest_status": "planned when the Qwen4 GGUF chat template accepts Medium reasoning",
       "reported_pass": 63,
       "strict_pass": 59,
       "python_pass": 26,
@@ -62,6 +65,7 @@
     },
     {
       "configuration": "Gemma 4 31B Q4KM + MTP2",
+      "hardware": "NVIDIA RTX 3090 24GB",
       "reasoning_track": "medium",
       "reported_pass": 61,
       "strict_pass": 61,
@@ -75,6 +79,7 @@
     },
     {
       "configuration": "Bonsai 2.5 27B T2, M4 16GB",
+      "hardware": "Apple M4 Mac mini 16GB unified memory",
       "reasoning_track": "medium",
       "reported_pass": 58,
       "strict_pass": 57,
@@ -89,6 +94,7 @@
     },
     {
       "configuration": "Qwen3.6-27B Q4KXL",
+      "hardware": "NVIDIA RTX 3090 24GB",
       "reasoning_track": "medium",
       "reported_pass": 53,
       "strict_pass": 53,
@@ -102,6 +108,7 @@
     },
     {
       "configuration": "GPT-OSS-120B UD-Q4KXL",
+      "hardware": "NVIDIA RTX 3090 24GB with CPU/RAM offload",
       "reasoning_track": "medium",
       "reported_pass": 46,
       "strict_pass": 0,
@@ -115,6 +122,7 @@
     },
     {
       "configuration": "GPT-OSS-20B UD-Q4KXL",
+      "hardware": "NVIDIA RTX 3090 24GB",
       "reasoning_track": "medium",
       "reported_pass": 43,
       "strict_pass": 0,
@@ -128,6 +136,7 @@
     },
     {
       "configuration": "Gemma 4 12B Q4KM + MTP2",
+      "hardware": "NVIDIA RTX 3090 24GB",
       "reasoning_track": "medium",
       "reported_pass": 42,
       "strict_pass": 42,
@@ -141,6 +150,7 @@
     },
     {
       "configuration": "Qwen3.6-35B-A3B Q4KM",
+      "hardware": "NVIDIA RTX 3090 24GB",
       "reasoning_track": "medium",
       "reported_pass": 40,
       "strict_pass": 40,

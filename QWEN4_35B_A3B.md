@@ -69,7 +69,7 @@ The Qwen4 run used:
 
 The Qwen3.6 predecessor used a Q4_K_M GGUF under llama.cpp build `b10678`, 32,768-token context, Medium reasoning, and the same 8,192/12,288 reasoning/completion budgets. Its model SHA-256 is `671e47e0ec53c665d048b98c3ecbfd5236b5ca9c3e02ed19fc8f81f7b85140c7`.
 
-Wall time and generation speed should not be compared as model properties: Qwen4 ran on Apple Metal, while Qwen3.6 ran on an RTX 3090 server. The reasoning tracks also differ because the Qwen4 serving template did not accept Medium. Pass rate and token efficiency remain informative, but this is not a controlled architecture-only ablation.
+Wall time and generation speed should not be compared as model properties: Qwen4 ran on an Apple M5 MacBook Pro with 32GB unified memory, while Qwen3.6 ran on an RTX 3090 server with 24GB VRAM. Speed does not enter the rating. The reasoning tracks also differ because the current Qwen4 GGUF chat template used through llama.cpp did not accept Medium, even though llama.cpp supports Medium generally. Qwen4 will be retested at Medium when its template supports that tier. Pass rate and token efficiency remain informative, but this is not a controlled architecture-only ablation.
 
 ## Interpretation
 

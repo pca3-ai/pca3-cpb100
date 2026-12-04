@@ -2,17 +2,17 @@
 
 Status: partial results preview, 2026-12-04.
 
-| Configuration | Reported Pass@1 | Strict Pass@1 | Python | C | Speed | Wall/success | Tasks/1M | Rating | Track |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Qwen3.8-27B Q3KXL + MTP | 62/100 | 62/100 | 25/29 | 37/71 | **86.4 tok/s** | **75 s** | **55.1** | **2100** | Medium |
-| Qwen4-35B-A3B IQ4_XS + MTP2* | **63/100** | 59/100 | **26/29** | 37/71 | 40.2 tok/s | 258 s | 51.1 | 2008 | High |
-| Gemma 4 31B Q4KM + MTP2 | 61/100 | 61/100 | 22/29 | **39/71** | 66.3 tok/s | 172 s | 45.6 | 1882 | Medium |
-| Bonsai 2.5 27B T2, M4 16GB* | 58/100 | 57/100 | 25/29 | 33/71 | — | 764 s | 44.2 | 1851 | Medium |
-| Qwen3.6-27B Q4KXL | 53/100 | 53/100 | 25/29 | 28/71 | 39.3 tok/s | 370 s | 35.0 | 1640 | Medium |
-| GPT-OSS-120B UD-Q4KXL* | 46/100 | 0/100 | **26/29** | 20/71 | 10.1 tok/s | 298 s | 33.4 | 1604 | Medium |
-| GPT-OSS-20B UD-Q4KXL* | 43/100 | 0/100 | 23/29 | 20/71 | **183.2 tok/s** | **35 s** | 28.8 | **1500** | Medium |
-| Gemma 4 12B Q4KM + MTP2 | 42/100 | 42/100 | 21/29 | 21/71 | 132.3 tok/s | 159 s | 23.9 | 1388 | Medium |
-| Qwen3.6-35B-A3B Q4KM | 40/100 | 40/100 | 17/29 | 23/71 | 137.9 tok/s | 138 s | 23.2 | 1372 | Medium |
+| Configuration | Reported Pass@1 | Strict Pass@1 | Python | C | Speed | Wall/success | Tasks/1M | Rating | Track | Hardware |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Qwen3.8-27B Q3KXL + MTP | 62/100 | 62/100 | 25/29 | 37/71 | **86.4 tok/s** | **75 s** | **55.1** | **2100** | Medium | RTX 3090 24GB |
+| Qwen4-35B-A3B IQ4_XS + MTP2* | **63/100** | 59/100 | **26/29** | 37/71 | 40.2 tok/s | 258 s | 51.1 | 2008 | High | Apple M5 32GB |
+| Gemma 4 31B Q4KM + MTP2 | 61/100 | 61/100 | 22/29 | **39/71** | 66.3 tok/s | 172 s | 45.6 | 1882 | Medium | RTX 3090 24GB |
+| Bonsai 2.5 27B T2, M4 16GB* | 58/100 | 57/100 | 25/29 | 33/71 | — | 764 s | 44.2 | 1851 | Medium | Apple M4 16GB |
+| Qwen3.6-27B Q4KXL | 53/100 | 53/100 | 25/29 | 28/71 | 39.3 tok/s | 370 s | 35.0 | 1640 | Medium | RTX 3090 24GB |
+| GPT-OSS-120B UD-Q4KXL* | 46/100 | 0/100 | **26/29** | 20/71 | 10.1 tok/s | 298 s | 33.4 | 1604 | Medium | RTX 3090 24GB + offload |
+| GPT-OSS-20B UD-Q4KXL* | 43/100 | 0/100 | 23/29 | 20/71 | **183.2 tok/s** | **35 s** | 28.8 | **1500** | Medium | RTX 3090 24GB |
+| Gemma 4 12B Q4KM + MTP2 | 42/100 | 42/100 | 21/29 | 21/71 | 132.3 tok/s | 159 s | 23.9 | 1388 | Medium | RTX 3090 24GB |
+| Qwen3.6-35B-A3B Q4KM | 40/100 | 40/100 | 17/29 | 23/71 | 137.9 tok/s | 138 s | 23.2 | 1372 | Medium | RTX 3090 24GB |
 
 ## Reading the table
 
@@ -20,8 +20,8 @@ Status: partial results preview, 2026-12-04.
 - **Strict Pass@1** evaluates the model response exactly as emitted.
 - An asterisk marks a format-corrected result. The deterministic adapter changes diff syntax only; it does not change the proposed program edits.
 - Python and C columns follow the reported score.
-- Speed and wall time are operational measurements from different hardware and runtimes. They are reported, but do not enter the rating.
-- Qwen4 uses High reasoning because its serving template did not accept Medium. It is labeled separately rather than presented as the same inference track.
+- Speed and wall time are operational measurements from different hardware and runtimes. They are reported, but do not enter the rating. Hardware can still affect outputs indirectly through quantization, KV precision, kernels, sampling, offload, and speculative decoding.
+- Qwen4 uses High reasoning because the current GGUF chat template used through llama.cpp did not accept Medium. llama.cpp supports Medium generally, and Qwen4 will be retested at that tier when its template supports it.
 
 ## Principal conclusions
 

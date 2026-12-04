@@ -24,7 +24,9 @@ This repository currently publishes a selected nine-model results preview. The t
 
 \* The reported score is **format-corrected**. A deterministic adapter repairs only mechanically malformed unified-diff syntax when the model supplied explicit old/new lines and the source location is unique. It does not invent code, expose test feedback, or grant another attempt. Strict scores remain visible above.
 
-Qwen4 was evaluated using its supported **High** reasoning tier. The other configurations use Medium. Reasoning tracks are labeled because they are not interchangeable.
+Qwen4 was evaluated using its supported **High** reasoning tier. The other configurations use Medium. The current Qwen4 GGUF chat template used through llama.cpp did not accept Medium, although llama.cpp supports that tier generally. Qwen4 will be retested at Medium when its template supports it.
+
+Generation speed and wall time were measured on different hardware and are excluded from the rating. Qwen4 ran on an Apple M5 MacBook Pro with 32GB unified memory; most GPU comparison rows ran on an RTX 3090 with 24GB VRAM, while Bonsai 2.5 ran on an M4 Mac mini with 16GB unified memory.
 
 ![PCA³-CPB100 selected results](assets/pca3-100-partial.png)
 

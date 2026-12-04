@@ -1,0 +1,12 @@
+.DS_Store
+.env
+.venv/
+__pycache__/
+*.pyc
+
+# Raw run artifacts and unpublished evaluation material are intentionally
+# excluded from the results-preview repository.
+artifacts/
+private/
+**/hidden_cases.json
+

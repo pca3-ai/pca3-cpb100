@@ -1,0 +1,48 @@
+# PCA³-CPB100
+
+PCA³-CPB100 is an independent coding benchmark for locally runnable models. It evaluates practical coding intelligence through the PCA³ lens: **Performance-Conscious, Architecture-Aware, AI-Aligned**.
+
+Correctness in CPB100 includes more than matching ordinary examples. A successful solution must preserve interfaces and state invariants, respect explicit resource and representation constraints, and make the requested change without damaging behavior that is already correct. Every reported success is verified by executable tests.
+
+## Results preview
+
+This repository currently publishes a selected eight-model results preview. The task corpus, hidden evaluation cases, runner, and raw response artifacts are not part of this preview while their release packaging and licensing are being audited.
+
+| Configuration | Reported Pass@1 | Strict Pass@1 | Tasks/1M | Rating |
+|---|---:|---:|---:|---:|
+| Qwen3.8-27B Q3KXL + MTP | 62/100 | 62/100 | **55.1** | **2100** |
+| Qwen4-35B-A3B IQ4_XS + MTP2, High* | **63/100** | 59/100 | 51.1 | 2008 |
+| Gemma 4 31B Q4KM + MTP2 | 61/100 | 61/100 | 45.6 | 1882 |
+| Bonsai 2.5 27B T2, M4 16GB* | 58/100 | 57/100 | 44.2 | 1851 |
+| Qwen3.6-27B Q4KXL | 53/100 | 53/100 | 35.0 | 1640 |
+| GPT-OSS-120B UD-Q4KXL* | 46/100 | 0/100 | 33.4 | 1604 |
+| GPT-OSS-20B UD-Q4KXL* | 43/100 | 0/100 | 28.8 | **1500** |
+| Gemma 4 12B Q4KM + MTP2 | 42/100 | 42/100 | 23.9 | 1388 |
+
+\* The reported score is **format-corrected**. A deterministic adapter repairs only mechanically malformed unified-diff syntax when the model supplied explicit old/new lines and the source location is unique. It does not invent code, expose test feedback, or grant another attempt. Strict scores remain visible above.
+
+Qwen4 was evaluated using its supported **High** reasoning tier. The other configurations use Medium. Reasoning tracks are labeled because they are not interchangeable.
+
+![PCA³-CPB100 selected results](assets/pca3-100-partial.png)
+
+## What the benchmark measures
+
+- Constraint-aware reasoning about time, memory, capacity, representation, and bounded work.
+- Architectural understanding across interfaces, state transitions, ownership, caches, transactions, and rollback.
+- Root-cause diagnosis rather than symptom-level edits.
+- Algorithmic and systems competence across parsing, search, streaming, numeric kernels, packed data, and stateful logic.
+- Change precision: modifying what is necessary while preserving what is already correct.
+- Executable delivery as a mechanically applicable patch that passes the complete contract.
+- Token efficiency under a fixed one-attempt protocol.
+
+## Published files
+
+- [`RESULTS.md`](RESULTS.md): selected leaderboard with operational metrics and disclosure notes.
+- [`METHODOLOGY.md`](METHODOLOGY.md): benchmark design, protocol, evaluation, and limitations.
+- [`RATING.md`](RATING.md): Tasks Solved per 1M Tokens and rating calculation.
+- [`results/pca3-100-partial.json`](results/pca3-100-partial.json): machine-readable preview results.
+
+## Status
+
+This is a versioned preview, not yet the complete benchmark release. Exact model-source revisions and file checksums will accompany the reproducibility release. Raw artifacts remain the authoritative internal evidence for the published rows.
+

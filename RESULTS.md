@@ -1,0 +1,34 @@
+# PCA³-CPB100 selected results
+
+Status: partial results preview, 2026-12-04.
+
+| Configuration | Reported Pass@1 | Strict Pass@1 | Python | C | Speed | Wall/success | Tasks/1M | Rating | Track |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.8-27B Q3KXL + MTP | 62/100 | 62/100 | 25/29 | 37/71 | **86.4 tok/s** | **75 s** | **55.1** | **2100** | Medium |
+| Qwen4-35B-A3B IQ4_XS + MTP2* | **63/100** | 59/100 | **26/29** | 37/71 | 40.2 tok/s | 258 s | 51.1 | 2008 | High |
+| Gemma 4 31B Q4KM + MTP2 | 61/100 | 61/100 | 22/29 | **39/71** | 66.3 tok/s | 172 s | 45.6 | 1882 | Medium |
+| Bonsai 2.5 27B T2, M4 16GB* | 58/100 | 57/100 | 25/29 | 33/71 | — | 764 s | 44.2 | 1851 | Medium |
+| Qwen3.6-27B Q4KXL | 53/100 | 53/100 | 25/29 | 28/71 | 39.3 tok/s | 370 s | 35.0 | 1640 | Medium |
+| GPT-OSS-120B UD-Q4KXL* | 46/100 | 0/100 | **26/29** | 20/71 | 10.1 tok/s | 298 s | 33.4 | 1604 | Medium |
+| GPT-OSS-20B UD-Q4KXL* | 43/100 | 0/100 | 23/29 | 20/71 | **183.2 tok/s** | **35 s** | 28.8 | **1500** | Medium |
+| Gemma 4 12B Q4KM + MTP2 | 42/100 | 42/100 | 21/29 | 21/71 | 132.3 tok/s | 159 s | 23.9 | 1388 | Medium |
+
+## Reading the table
+
+- **Reported Pass@1** is the score used to calculate Tasks/1M and Rating.
+- **Strict Pass@1** evaluates the model response exactly as emitted.
+- An asterisk marks a format-corrected result. The deterministic adapter changes diff syntax only; it does not change the proposed program edits.
+- Python and C columns follow the reported score.
+- Speed and wall time are operational measurements from different hardware and runtimes. They are reported, but do not enter the rating.
+- Qwen4 uses High reasoning because its serving template did not accept Medium. It is labeled separately rather than presented as the same inference track.
+
+## Principal conclusions
+
+Qwen4 has the highest reported solve count at 63/100 after four deterministic format corrections. Its strict score is 59/100. Qwen3.8 remains the token-efficiency leader: it solves 62 tasks while using substantially fewer completion tokens on successful attempts, producing 55.1 Tasks Solved per 1M Tokens and the 2100 reference rating.
+
+Gemma 4 31B reaches nearly the same raw accuracy but consumes more tokens. Bonsai 2.5 demonstrates that a 27B-class model can reach 58/100 on a 16GB M4 Mac mini, although the measured runtime is much longer. GPT-OSS results depend on the disclosed format adapter: their unassisted responses consistently used malformed patch syntax, while the proposed old/new code was mechanically recoverable in the reported subset.
+
+## Format-correction policy
+
+The adapter may remove recognized non-diff wrappers and reconstruct a bare hunk header only when the supplied old-side text has exactly one location in the buggy source. Ambiguous, context-free, incomplete, or semantically modified repairs remain failures. Corrected results retain the original response, proposed code, token usage, and timing.
+

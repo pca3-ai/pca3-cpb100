@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "benchmark": "PCA3-CPB100",
+  "status": "partial-results-preview",
+  "published_date": "2026-12-04",
+  "task_count": 100,
+  "languages": {
+    "python": 29,
+    "c": 71
+  },
+  "protocol": {
+    "attempts": 1,
+    "seed": 1000,
+    "max_completion_tokens": 12288,
+    "nominal_reasoning_budget": 8192,
+    "failure_cost_tokens": 24576
+  },
+  "rating_references": {
+    "lower": {
+      "name": "GPT-OSS-20B UD-Q4KXL format-corrected",
+      "tasks_per_million": 28.81722707237748,
+      "rating": 1500
+    },
+    "middle": {
+      "name": "Qwen3.8-27B Q4KM + MTP",
+      "tasks_per_million": 55.11953827607421,
+      "rating": 2100
+    },
+    "upper": {
+      "name": "hypothetical 100/100 reference",
+      "tasks_per_million": 324.7093327746936,
+      "rating": 2650
+    }
+  },
+  "results": [
+    {
+      "configuration": "Qwen3.8-27B Q3KXL + MTP",
+      "reasoning_track": "medium",
+      "reported_pass": 62,
+      "strict_pass": 62,
+      "python_pass": 25,
+      "c_pass": 37,
+      "format_corrected": false,
+      "generation_tokens_per_second": 86.4,
+      "wall_seconds_per_success": 75,
+      "tasks_per_million": 55.1,
+      "rating": 2100
+    },
+    {
+      "configuration": "Qwen4-35B-A3B IQ4_XS + MTP2",
+      "reasoning_track": "high",
+      "reported_pass": 63,
+      "strict_pass": 59,
+      "python_pass": 26,
+      "c_pass": 37,
+      "format_corrected": true,
+      "format_corrected_passes": 4,
+      "generation_tokens_per_second": 40.2,
+      "wall_seconds_per_success": 258,
+      "tasks_per_million": 51.1,
+      "rating": 2008
+    },
+    {
+      "configuration": "Gemma 4 31B Q4KM + MTP2",
+      "reasoning_track": "medium",
+      "reported_pass": 61,
+      "strict_pass": 61,
+      "python_pass": 22,
+      "c_pass": 39,
+      "format_corrected": false,
+      "generation_tokens_per_second": 66.3,
+      "wall_seconds_per_success": 172,
+      "tasks_per_million": 45.6,
+      "rating": 1882
+    },
+    {
+      "configuration": "Bonsai 2.5 27B T2, M4 16GB",
+      "reasoning_track": "medium",
+      "reported_pass": 58,
+      "strict_pass": 57,
+      "python_pass": 25,
+      "c_pass": 33,
+      "format_corrected": true,
+      "format_corrected_passes": 1,
+      "generation_tokens_per_second": null,
+      "wall_seconds_per_success": 764,
+      "tasks_per_million": 44.2,
+      "rating": 1851
+    },
+    {
+      "configuration": "Qwen3.6-27B Q4KXL",
+      "reasoning_track": "medium",
+      "reported_pass": 53,
+      "strict_pass": 53,
+      "python_pass": 25,
+      "c_pass": 28,
+      "format_corrected": false,
+      "generation_tokens_per_second": 39.3,
+      "wall_seconds_per_success": 370,
+      "tasks_per_million": 35.0,
+      "rating": 1640
+    },
+    {
+      "configuration": "GPT-OSS-120B UD-Q4KXL",
+      "reasoning_track": "medium",
+      "reported_pass": 46,
+      "strict_pass": 0,
+      "python_pass": 26,
+      "c_pass": 20,
+      "format_corrected": true,
+      "generation_tokens_per_second": 10.1,
+      "wall_seconds_per_success": 298,
+      "tasks_per_million": 33.4,
+      "rating": 1604
+    },
+    {
+      "configuration": "GPT-OSS-20B UD-Q4KXL",
+      "reasoning_track": "medium",
+      "reported_pass": 43,
+      "strict_pass": 0,
+      "python_pass": 23,
+      "c_pass": 20,
+      "format_corrected": true,
+      "generation_tokens_per_second": 183.2,
+      "wall_seconds_per_success": 35,
+      "tasks_per_million": 28.8,
+      "rating": 1500
+    },
+    {
+      "configuration": "Gemma 4 12B Q4KM + MTP2",
+      "reasoning_track": "medium",
+      "reported_pass": 42,
+      "strict_pass": 42,
+      "python_pass": 21,
+      "c_pass": 21,
+      "format_corrected": false,
+      "generation_tokens_per_second": 132.3,
+      "wall_seconds_per_success": 159,
+      "tasks_per_million": 23.9,
+      "rating": 1388
+    }
+  ],
+  "reproducibility_status": "Model-source revisions, file checksums, corpus, runner, and raw artifacts are pending the full release."
+}
+

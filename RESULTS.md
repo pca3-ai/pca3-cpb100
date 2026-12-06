@@ -18,6 +18,7 @@ Status: partial results preview, 2026-12-04.
 
 - **Reported Pass@1** is the score used to calculate Tasks/1M and Rating.
 - **Strict Pass@1** evaluates the model response exactly as emitted.
+- The [rating scale](RATING.md) uses Qwen3.8-27B Q4KM + MTP at 55.120 Tasks/1M as its 2100 anchor. The Q3KXL + MTP run shown in the table scored 55.143 Tasks/1M. Both display as 55.1 Tasks/1M and a rating of 2100.
 - An asterisk marks a format-corrected result. The deterministic adapter changes diff syntax only; it does not change the proposed program edits.
 - Python and C columns follow the reported score.
 - Speed and wall time are operational measurements from different hardware and runtimes. They are reported, but do not enter the rating. Equivalent outputs and token counts therefore retain the same rating across hardware; faster hardware delivers the same measured capability in less time. Hardware can still affect outputs indirectly through quantization, KV precision, kernels, sampling, offload, and speculative decoding.
@@ -25,7 +26,7 @@ Status: partial results preview, 2026-12-04.
 
 ## Principal conclusions
 
-Qwen4 has the highest reported solve count at 63/100 after four deterministic format corrections. Its strict score is 59/100. Qwen3.8 remains the token-efficiency leader: it solves 62 tasks while using substantially fewer completion tokens on successful attempts, producing 55.1 Tasks Solved per 1M Tokens and the 2100 reference rating.
+Qwen4 has the highest reported solve count at 63/100 after four deterministic format corrections. Its strict score is 59/100. Qwen3.8 remains the token-efficiency leader: it solves 62 tasks while using substantially fewer completion tokens on successful attempts, producing 55.1 Tasks Solved per 1M Tokens and a displayed rating of 2100.
 
 Gemma 4 31B reaches nearly the same raw accuracy but consumes more tokens. Bonsai 2.5 demonstrates that a 27B-class model can reach 58/100 on a 16GB M4 Mac mini, although the measured runtime is much longer. GPT-OSS results depend on the disclosed format adapter: their unassisted responses consistently used malformed patch syntax, while the proposed old/new code was mechanically recoverable in the reported subset.
 

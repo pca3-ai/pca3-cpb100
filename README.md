@@ -2,19 +2,23 @@
 
 PCA³-CPB100 compares local coding models on 100 code repairs. Each model gets one attempt per task. A patch must pass executable tests while preserving existing behavior and respecting explicit resource and representation constraints.
 
-## Qwen4-35B-A3B solved 59 of 100 tasks as submitted
+## Qwen3.8-27B leads CPB100 at 2100
 
-The tested Qwen3.6-35B-A3B configuration solved **40** as submitted. Qwen4 solved **25** tasks the earlier run missed. The earlier run solved **6** that Qwen4 missed. Four more Qwen4 patches passed after diff-format correction, bringing its reported score to **63**.
+**Qwen3.8-27B Q3KXL + MTP** leads this preview with a **2100** rating and **62/100** tasks solved as submitted. The tested **Qwen4-35B-A3B IQ4_XS + MTP2** scores **2008** after diff-format correction and **1870** as submitted. Qwen3.8 ran at Medium reasoning and Qwen4 ran at High. The CPB100 rating rewards verified repairs per token and charges a fixed token cost for failed tasks. [Rating method](RATING.md) · [Qwen4 score breakdown](QWEN4_35B_A3B.md#headline-results)
 
-Qwen4 ran with **High** reasoning on a 32 GB M5 MacBook Pro. Qwen3.6 ran with **Medium** reasoning on a 24 GB RTX 3090. [Qwen4 comparison and run settings](QWEN4_35B_A3B.md)
+**For CPB100-style systems work, Qwen3.8 is the stronger of these two tested configurations by rating and strict solves.** It solved **37/71** C tasks as submitted. Qwen4 solved **36/71** as submitted and reached **37/71** after format correction. Gemma 4 31B led the preview in C solves at **39/71**. [Full results](RESULTS.md)
 
 ## Results preview
 
-![Strict and reported task counts for nine local coding configurations. Qwen4 scored 59 strict and 63 reported. Qwen3.8-27B scored 62 on both.](assets/pca3-100-partial.png)
+![CPB100 rating ranks nine tested configurations. Qwen3.8-27B leads at 2100 with 62 strict solves. Qwen4 scores 2008 after format correction, with 59 strict and 63 reported solves.](assets/pca3-100-partial.png)
 
 **Strict** counts patches that passed as submitted. **Reported** includes additional patches that passed after deterministic diff-format repair. The two GPT-OSS runs scored **zero** strict solves and **46** and **43** reported solves after format repair.
 
 [Full results and hardware](RESULTS.md) · [Evaluation protocol](METHODOLOGY.md)
+
+### What improved in Qwen4
+
+Qwen4 solved **59/100** tasks as submitted, up from **40/100** for the tested Qwen3.6-35B-A3B configuration. It solved 25 tasks the earlier run missed. Qwen3.6 solved six that Qwen4 missed. Qwen4 ran at **High** reasoning on a 32 GB M5 MacBook Pro. Qwen3.6 ran at **Medium** on a 24 GB RTX 3090. [Qwen4 comparison and run settings](QWEN4_35B_A3B.md)
 
 ### Choosing a model to run locally
 

@@ -26,7 +26,7 @@ Status: partial results preview, 2026-12-04.
 
 ## Principal conclusions
 
-Qwen4 has the highest reported solve count at 63/100 after four deterministic format corrections. Its strict score is 59/100. Qwen3.8 remains the token-efficiency leader: it solves 62 tasks while using substantially fewer completion tokens on successful attempts, producing 55.1 Tasks Solved per 1M Tokens and a displayed rating of 2100.
+Qwen3.8-27B Q3KXL + MTP leads the CPB100 rating at **2100** and the token-efficiency metric at **55.1 Tasks Solved per 1M Tokens**. All 62 solves pass strict evaluation. Qwen4-35B-A3B IQ4_XS + MTP2 rates **2008** with format correction and **1870** as submitted. Its 59 strict solves become 63 reported solves after four deterministic format repairs.
 
 Gemma 4 31B reaches nearly the same raw accuracy but consumes more tokens. Bonsai 2.5 demonstrates that a 27B-class model can reach 58/100 on a 16GB M4 Mac mini, although the measured runtime is much longer. GPT-OSS results depend on the disclosed format adapter: their unassisted responses consistently used malformed patch syntax, while the proposed old/new code was mechanically recoverable in the reported subset.
 

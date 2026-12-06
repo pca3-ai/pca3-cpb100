@@ -55,5 +55,5 @@ The adapter may reconstruct a hunk only when the old-side lines have exactly one
 - Token counts are model-tokenizer dependent.
 - Hardware speed should not be interpreted as model capability.
 - Different reasoning tracks are labeled and should not be treated as identical inference conditions.
-- This preview does not yet publish the corpus, hidden evaluation cases, runner, raw responses, model checksums, or complete reproduction package.
+- The task corpus and hidden evaluation cases are private to limit exposure before evaluation. The runner and raw responses are kept internally.
 

@@ -8,7 +8,9 @@ Correctness in CPB100 includes more than matching ordinary examples. A successfu
 
 ## Results preview
 
-This repository currently publishes a selected nine-model results preview. The task corpus, hidden evaluation cases, runner, and raw response artifacts are not part of this preview while their release packaging and licensing are being audited.
+We share these results to help you choose a coding model to run on your own hardware. The table shows how many tasks each of the nine tested configurations solved and how efficiently it used tokens.
+
+**The CPB100 test suite is private.** We have no plans to publish its tasks or hidden tests. Keeping them private reduces the chance that models encounter the evaluation material during training or tuning.
 
 | Configuration | Reported Pass@1 | Strict Pass@1 | Tasks/1M | Rating |
 |---|---:|---:|---:|---:|
@@ -53,5 +55,5 @@ This separation is intentional: equivalent model outputs and token counts retain
 
 ## Status
 
-This is a versioned preview, not yet the complete benchmark release. Exact model-source revisions and file checksums will accompany the reproducibility release. Raw artifacts remain the authoritative internal evidence for the published rows.
+The runner and raw model responses are kept internally. The published results are backed by internal run records.
 

@@ -50,6 +50,12 @@ This separation is intentional: equivalent model outputs and token counts retain
 
 </details>
 
+## Model releases over time
+
+![CPB100 ratings for 15 open-weight models by release date from June 2025 to December 2026. Dot area represents the size of the tested quantized weights. Qwen3.8-27B leads at 2100.](assets/pca3-cpb100-release-timeline.png)
+
+The quadratic fit summarizes these runs and is sensitive to which early releases are included.
+
 ## What the benchmark measures
 
 The benchmark applies the PCA³ principles of **Performance-Conscious, Architecture-Aware, and AI-Aligned** engineering. It grew out of evaluation work undertaken while writing *The AI Forge*, available from [PCA³ Press](https://pca3press.com/) and [Amazon](https://www.amazon.com/dp/B0FBRV74G8).

@@ -76,3 +76,9 @@ Wall time and generation speed should not be compared as model properties: Qwen4
 ## Interpretation
 
 Qwen4-35B-A3B is a genuine generational advance over Qwen3.6-35B-A3B and Qwen3.5-35B-A3B. It reaches the top accuracy tier of CPB100 while remaining locally runnable. The result does not make every comparison unambiguous: its best solve count uses disclosed format correction and High reasoning, and its token efficiency remains below Qwen3.8. Taken together, the evidence supports a precise conclusion: **Qwen4 leads this preview in corrected reach; Qwen3.8 leads in efficient execution.**
+
+## December 6 update on the q36-353 port
+
+We adapted the released `q36-353` runtime to run Qwen4-35B-A3B. On a 32 GB M5 MacBook Pro, the development port averaged **40.7 completion tokens/s end to end** across CPB100 with a **24 GB runtime budget**, leaving about **8 GB for macOS and other applications**. The port is still in development, and we may publish its source if there is enough interest. [Released q36-353 source](https://github.com/pca3-ai/q36-353)
+
+The run solved **66/100 tasks as submitted** and scored **2101** using the preview's fixed charge per failed task. It used a 16,384-token completion cap. [Full run report and settings](QWEN4_M5_24GB.md)

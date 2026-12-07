@@ -1,12 +1,12 @@
-# Qwen4 solves 66/100 with a 24 GB runtime budget
+# Bringing Qwen4 to q36-353 on a 24 GB budget
 
-On December 6, 2026, Qwen4-35B-A3B solved **66 of 100 CPB100 tasks as submitted** on a 32 GB M5 MacBook Pro. That is our highest reported strict solve count, with **38/71 C tasks** and **28/29 Python tasks** passing. An overnight run and an afternoon rerun returned identical responses and pass/fail verdicts on all 100 tasks. Both scored **2101** on the CPB100 scale.
+We adapted our publicly released `q36-353` runtime to run Qwen4-35B-A3B on Apple Silicon. On a 32 GB M5 MacBook Pro, our development port averaged **40.7 completion tokens/s end to end** across CPB100 within a **24 GB runtime budget**, leaving about **8 GB for macOS and other applications**. The Qwen4 port is still in development, and we may publish its source if there is enough interest. [Released q36-353 source](https://github.com/pca3-ai/q36-353)
 
-## Leaving memory for everyday use
+## How the port fits the model
 
-We set the runtime budget to **24 GB** on the 32 GB machine to leave about **8 GB for macOS and other applications**. That gives us a deployment setting closer to using a local model while working on the same laptop.
+The two quantized text-weight files total about **32 GB**. The port stays within its runtime budget by caching expert weights and reading them from SSD as needed. We chose the 24 GB budget to leave room for everyday work on the same laptop.
 
-We adapted our publicly released `q36-353` runtime to support Qwen4. The Qwen4 port is still in development, and we may publish its source if there is enough interest. [Released q36-353 runtime](https://github.com/pca3-ai/q36-353)
+On December 6, 2026, the port solved **66 of 100 tasks as submitted**, including **38/71 C tasks** and **28/29 Python tasks**. It returned identical responses and verdicts across both runs. The rerun's throughput is **579,660 completion tokens** divided by the cumulative task time, which includes prompt processing and patch verification.
 
 ## Same answers in less time
 
@@ -24,4 +24,6 @@ All 239 power samples from the rerun recorded AC power, a reported 68 W adapter,
 
 Both runs used the same CPB100 task plan and runtime binary, one attempt per task, and strict patch evaluation. The runtime used the Unsloth Qwen4-35B-A3B UD-IQ4_XS weights, a 32,768-token context, greedy decoding with multi-token prediction, and an 8,192-token reasoning budget setting.
 
-The run was configured with a **16,384-token completion cap**. The longest recorded completion was **9,429 tokens**. Applying the preview's fixed charge of **24,576 tokens per failed task** gives **55.52 tasks per million tokens** and a displayed rating of **2101**. The [December 4 leaderboard](RESULTS.md) used a 12,288-token cap. [Rating method](RATING.md)
+The run was configured with a **16,384-token completion cap**. The longest recorded completion was **9,429 tokens**. Applying the preview's fixed charge of **24,576 tokens per failed task** gives **55.52 tasks per million tokens** and a displayed rating of **2101**.
+
+Qwen3.8-27B still leads the December 4 preview, which used a 12,288-token cap. It averaged **3,072 completion tokens per successful repair**, compared with **5,351** in this Qwen4 run. [December 4 results](RESULTS.md) · [Rating method](RATING.md)

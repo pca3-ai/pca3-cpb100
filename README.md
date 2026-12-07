@@ -2,9 +2,9 @@
 
 PCA³-CPB100 compares local coding models on 100 code repairs. Each model gets one attempt per task. A patch must pass executable tests while preserving existing behavior and respecting explicit resource and representation constraints.
 
-## New run · Qwen4 solves 66/100 with a 24 GB budget
+## From q36-353 to Qwen4 on a 24 GB budget
 
-Qwen4-35B-A3B reached **66/100 strict solves** and a **2101 CPB100 rating** on a 32 GB M5 MacBook Pro using our in-development runtime. We set a 24 GB runtime budget to leave about 8 GB for macOS and other apps. The rerun produced identical answers across all 100 tasks and took **31% less task time**. This run used a 16,384-token completion cap. [Read the run report and settings](QWEN4_M5_24GB.md)
+We adapted our released `q36-353` runtime to run Qwen4-35B-A3B. On a 32 GB M5 MacBook Pro, the development port averaged **40.7 completion tokens/s end to end** across CPB100 with a **24 GB runtime budget**, leaving about **8 GB for macOS and other apps**. It solved **66/100 as submitted** and scored **2101** with a 16,384-token completion cap. [Released q36-353 code](https://github.com/pca3-ai/q36-353) · [Qwen4 port and run report](QWEN4_M5_24GB.md)
 
 ## Qwen3.8-27B leads the 12,288-token preview at 2100
 

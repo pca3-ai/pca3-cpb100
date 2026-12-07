@@ -2,6 +2,8 @@
 
 Status: partial results preview, 2026-12-04.
 
+The December 6 report covers a Qwen4 run on a 24 GB runtime budget with a 16,384-token completion cap. [December 6 run report](QWEN4_M5_24GB.md)
+
 | Configuration | Reported Pass@1 | Strict Pass@1 | Python | C | Speed | Wall/success | Tasks/1M | Rating | Track | Hardware |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | Qwen3.8-27B Q3KXL + MTP | 62/100 | 62/100 | 25/29 | 37/71 | **86.4 tok/s** | **75 s** | **55.1** | **2100** | Medium | RTX 3090 24GB |
@@ -26,7 +28,7 @@ Status: partial results preview, 2026-12-04.
 
 ## Principal conclusions
 
-Qwen3.8-27B Q3KXL + MTP leads the CPB100 rating at **2100** and the token-efficiency metric at **55.1 Tasks Solved per 1M Tokens**. All 62 solves pass strict evaluation. Qwen4-35B-A3B IQ4_XS + MTP2 rates **2008** with format correction and **1870** as submitted. Its 59 strict solves become 63 reported solves after four deterministic format repairs.
+Qwen3.8-27B Q3KXL + MTP leads this preview at **2100** and the token-efficiency metric at **55.1 Tasks Solved per 1M Tokens**. All 62 solves pass strict evaluation. Qwen4-35B-A3B IQ4_XS + MTP2 rates **2008** with format correction and **1870** as submitted. Its 59 strict solves become 63 reported solves after four deterministic format repairs.
 
 Gemma 4 31B reaches nearly the same raw accuracy but consumes more tokens. Bonsai 2.5 demonstrates that a 27B-class model can reach 58/100 on a 16GB M4 Mac mini, although the measured runtime is much longer. GPT-OSS results depend on the disclosed format adapter: their unassisted responses consistently used malformed patch syntax, while the proposed old/new code was mechanically recoverable in the reported subset.
 

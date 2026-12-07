@@ -2,7 +2,11 @@
 
 PCA³-CPB100 compares local coding models on 100 code repairs. Each model gets one attempt per task. A patch must pass executable tests while preserving existing behavior and respecting explicit resource and representation constraints.
 
-## Qwen3.8-27B leads CPB100 at 2100
+## New run · Qwen4 solves 66/100 with a 24 GB budget
+
+Qwen4-35B-A3B reached **66/100 strict solves** and a **2101 CPB100 rating** on a 32 GB M5 MacBook Pro using our in-development runtime. We set a 24 GB runtime budget to leave about 8 GB for macOS and other apps. The rerun produced identical answers across all 100 tasks and took **31% less task time**. This run used a 16,384-token completion cap. [Read the run report and settings](QWEN4_M5_24GB.md)
+
+## Qwen3.8-27B leads the 12,288-token preview at 2100
 
 **Qwen3.8-27B Q3KXL + MTP** leads this preview with a **2100** rating and **62/100** tasks solved as submitted. The tested **Qwen4-35B-A3B IQ4_XS + MTP2** scores **2008** after diff-format correction and **1870** as submitted. Qwen3.8 ran at Medium reasoning and Qwen4 ran at High. The CPB100 rating rewards verified repairs per token and charges a fixed token cost for failed tasks. [Rating method](RATING.md) · [Qwen4 score breakdown](QWEN4_35B_A3B.md#headline-results)
 
@@ -70,6 +74,7 @@ The benchmark applies the PCA³ principles of **Performance-Conscious, Architect
 
 ## Published files
 
+- [`QWEN4_M5_24GB.md`](QWEN4_M5_24GB.md) covers the December 6 run, memory budget, and rerun timings.
 - [`RESULTS.md`](RESULTS.md): selected leaderboard with operational metrics and disclosure notes.
 - [`QWEN4_35B_A3B.md`](QWEN4_35B_A3B.md): focused analysis of Qwen4, its A3B predecessors, and the Qwen3.8 efficiency frontier.
 - [`QWEN38_27B_QUANTIZATIONS.md`](QWEN38_27B_QUANTIZATIONS.md): all completed Qwen3.8-27B quantizations, repeat runs, checksums, and interpretation.

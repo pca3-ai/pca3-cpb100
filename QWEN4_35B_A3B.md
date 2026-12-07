@@ -2,6 +2,8 @@
 
 Qwen4-35B-A3B is the strongest A3B model measured in this preview and the first in that lineage to reach the CPB100 frontier. It records the highest format-corrected solve count, while Qwen3.8-27B remains the token-efficiency and rating leader.
 
+This report covers the original 12,288-token preview. The December 6 run reached **66/100 as submitted** with our in-development runtime on a 24 GB memory budget. [December 6 run report](QWEN4_M5_24GB.md)
+
 ## Headline results
 
 | Configuration | Pass@1 | Python | C | Tokens/success | Tasks/1M | Rating | Track |

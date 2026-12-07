@@ -81,4 +81,6 @@ Qwen4-35B-A3B is a genuine generational advance over Qwen3.6-35B-A3B and Qwen3.5
 
 We adapted the released `q36-353` runtime to run Qwen4-35B-A3B. On a 32 GB M5 MacBook Pro, the development port averaged **40.7 completion tokens/s end to end** across CPB100 with a **24 GB runtime budget**, leaving about **8 GB for macOS and other applications**. The port is still in development, and we may publish its source if there is enough interest. [Released q36-353 source](https://github.com/pca3-ai/q36-353)
 
-The run solved **66/100 tasks as submitted** and scored **2101** using the preview's fixed charge per failed task. It used a 16,384-token completion cap. [Full run report and settings](QWEN4_M5_24GB.md)
+**Qwen4 on the `q36-353` port is our new CPB100 rating leader at 2101**, one point above the previous leader, **Qwen3.8-27B at 2100**. It solved **66/100 tasks as submitted**. We calculated the rating with the preview's fixed charge per failed task.
+
+The Qwen4 run was configured with a 16,384-token completion cap, and Qwen3.8 used 12,288. The longest Qwen4 completion was 9,429 tokens. [Full run report and settings](QWEN4_M5_24GB.md)
